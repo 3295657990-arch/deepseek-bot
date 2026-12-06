@@ -41,7 +41,7 @@ jobs:
       - name: 调用 DeepSeek
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-        run: python scripts/ask_deepseek.py "$(cat question.txt)" > answer.md
+        run: python scripts/ask_deepseek.py "$(cat question.txt)" | tee answer.md
 
       - name: 写入运行摘要
         run: cat answer.md >> "$GITHUB_STEP_SUMMARY"
